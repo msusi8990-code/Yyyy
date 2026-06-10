@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sudu 💖</title><style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1d2b64, #f8cdda);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+/* Envelope */
+.envelope {
+  width: 260px;
+  height: 180px;
+  background: #ff6f91;
+  position: relative;
+  cursor: pointer;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Text on envelope */
+.envelopeText {
+  position: absolute;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px;
+}
+
+/* Flap */
+.flap {
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-bottom: 90px solid #ff4b7d;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top;
+  transition: 1s;
+  z-index: 3;
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 150px;
+  background: white;
+  color: #333;
+  top: 20px;
+  left: 5%;
+  border-radius: 10px;
+  padding: 15px;
+  box-sizing: border-box;
+  transform: translateY(0);
+  transition: 1s;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Open animation */
+.open .flap {
+  transform: rotateX(180deg);
+}
+
+.open .letter {
+  transform: translateY(-170px);
+}
+
+.message {
+  opacity: 0;
+  transition: 1s;
+}
+
+.open .message {
+  opacity: 1;
+}
+
+/* Typing */
+#typing {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+</style></head><body><div class="envelope" onclick="openLetter()" id="env">  <div class="envelopeText">
+    A virtual letter for you 😙
+  </div>  <div class="flap"></div>  <div class="letter">
+    <div class="message">
+      <p id="typing"></p>
+    </div>
+  </div></div><script>
+function openLetter() {
+  document.getElementById("env").classList.add("open");
+  typeText();
+}
+
+/* Typing message */
+const text = "Happy Birthday Sudu 💖🎂\n\nThis is not just a letter... it's a little piece of my heart 😌✨ You annoy me, you make me smile, and somehow... you became my favorite person 💕";
+
+let i = 0;
+
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 40);
+  }
+}
+
+/* Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 400);
+</script></body>
+</html>
